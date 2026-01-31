@@ -15,6 +15,7 @@ app.add_middleware(
         "http://localhost:5174",
         "http://localhost:5173",  # Vite
         "http://localhost:3000",  # React (CRA)
+        'https://lsbc-chatbot.onrender.com'
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -83,6 +84,10 @@ async def rate_limit_handler(request, exc):
         status_code=429,
         content={"detail": "Too many requests"}
     )
+
+@app.get("/")
+def health():
+    return {"status": "ok", "message": "FastAPI is running"}
 
 @app.post('/prompt')
 async def complete_text(text: Prompt):
